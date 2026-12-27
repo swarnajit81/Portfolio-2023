@@ -12,6 +12,10 @@ const menuItems = [
     id: "about-mobile",
   },
   {
+    text: "Play",
+    id: "play-mobile",
+  },
+  {
     text: "Contact",
     id: "contact-mobile",
   },

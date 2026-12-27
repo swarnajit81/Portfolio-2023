@@ -36,11 +36,7 @@ const MoreAboutMe = ({ bottomMaqueeRef, MAMSection }) => {
     >
       <div className="w-[80%] relative  mx-auto h-full py-[15%] font-light flex flex-col justify-between">
         <p className="text-[1.4rem] max-w-[50rem] ">
-          I usually work in vanilla javascript without frameworks for small
-          projects, allowing me a complete freedom on the architecture, a
-          Headless CMS like Starpi for content management, GSAP for animations
-          and Three.js for WebGL. For bigger works I use Next.js with Prisma and
-          tRPC.
+          React, Next.js and TypeScript are my starting eleven. GSAP and Three.js come on when a page needs flair. Node.js, PostgreSQL and AWS hold the back line, and Jest, Cypress and Playwright keep the clean sheet.
         </p>
         <div className="flex flex-wrap gap-[2rem] itmes-start">
           {skills?.map((el, i) => (
@@ -64,14 +60,14 @@ export default MoreAboutMe;
 const skills = [
   {
     title: "Interaction",
-    para: "A pleasant experience for your users goes through the animations and interactions of your project, I spend time to imagine and design them to ensure a smooth and remarkable navigation.",
+    para: "Motion should explain, guide or delight. I design animations and transitions that make a page easy to use and hard to forget.",
   },
   {
     title: "performance",
-    para: "On the web, every second counts, I pay particular attention to the performance of your project by respecting the best practices of every tool I use.",
+    para: "I trained for speed. Server rendering, code splitting, lazy loading and Web Workers keep pages quick, even when the documents are huge.",
   },
   {
-    title: "Teamwork",
-    para: "I develop your new website by listening to your needs and desires and by giving you my point of view in order to get the best for your project.",
+    title: "AI features",
+    para: "Streaming assistants and recommendations built on text embeddings, designed so the interface feels helpful rather than magical.",
   },
 ];

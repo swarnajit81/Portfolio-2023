@@ -8,14 +8,14 @@ const InfinteMarquee = () => {
         className="flex items-baseline gap-[10px] whitespace-nowrap flex-nowrap  animate-marquee px-[5px]"
       >
         <div className="w-[10px] h-[10px]  bg-royal-orange rounded-full"></div>
-        <h2 className="text-[1rem uppercase">available for freelance work</h2>
+        <h2 className="text-[1rem] uppercase">engineer · artist · footballer · gym rat</h2>
       </div>
       <div
         key="second"
         className="flex items-baseline gap-[10px] whitespace-nowrap flex-nowrap animate-marquee px-[5px]"
       >
         <div className="w-[10px] h-[10px] uppercase  bg-royal-orange rounded-full"></div>
-        <h2 className="text-[1rem] uppercase">available for freelance work</h2>
+        <h2 className="text-[1rem] uppercase">engineer · artist · footballer · gym rat</h2>
       </div>
     </div>
   );

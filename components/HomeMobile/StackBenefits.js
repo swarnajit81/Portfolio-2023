@@ -11,11 +11,7 @@ const StackBenefits = () => {
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className="px-5   pb-[3rem] border-b-[1px] border-white text-[1.2rem] font-light"
       >
-        I usually work in vanilla javascript without frameworks for small
-        projects, allowing me a complete freedom on the architecture, I prefer
-        using convex or drizzle with postgres for my content management or
-        backend, GSAP and framer-motion for animations with some glimpse of
-        Three.js. For bigger works I usually Next.js and React.
+        React, Next.js and TypeScript are my starting eleven. GSAP and Three.js come on when a page needs flair. Node.js, PostgreSQL and AWS hold the back line, and Jest, Cypress and Playwright keep the clean sheet.
       </motion.div>
       <div className="flex flex-col font-light gap-[2rem] itmes-start">
         {skills?.map((el, i) => (
@@ -58,14 +54,14 @@ export default StackBenefits;
 const skills = [
   {
     title: "Interaction",
-    para: "A pleasant experience for your users goes through the animations and interactions of your project, I spend time to imagine and design them to ensure a smooth and remarkable navigation.",
+    para: "Motion should explain, guide or delight. I design animations and transitions that make a page easy to use and hard to forget.",
   },
   {
     title: "performance",
-    para: "On the web, every second counts, I pay particular attention to the performance of your project by respecting the best practices of every tool I use.",
+    para: "I trained for speed. Server rendering, code splitting, lazy loading and Web Workers keep pages quick, even when the documents are huge.",
   },
   {
-    title: "Teamwork",
-    para: "I develop your new website by listening to your needs and desires and by giving you my point of view in order to get the best for your project.",
+    title: "AI features",
+    para: "Streaming assistants and recommendations built on text embeddings, designed so the interface feels helpful rather than magical.",
   },
 ];

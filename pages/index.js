@@ -12,6 +12,9 @@ import AboutMe from "@components/Home/AboutMe";
 import MoreAboutMe from "@components/Home/MoreAboutMe";
 import Contact from "@components/Home/Contact";
 import HomeMobileSection from "@components/HomeMobile/index";
+import Career from "@components/Career/Career";
+import SideQuests from "@components/SideQuests/SideQuests";
+import { getSectionScroll } from "@utils/index";
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
@@ -51,7 +54,7 @@ export default function Home() {
       if (window.innerWidth >= 1024) {
         ScrollTrigger.refresh();
         gsap.to(window, {
-          scrollTo: el.offsetLeft + 500,
+          scrollTo: getSectionScroll(el),
           duration: 1.2,
           ease: "expo.inOut",
         });
@@ -194,7 +197,7 @@ export default function Home() {
       <div
         id="wrapper"
         ref={containerRef}
-        className="w-[570vw] hidden lg:flex h-[100svh] overflow-hidden flex-nowrap"
+        className="w-[770vw] hidden lg:flex h-[100svh] overflow-hidden flex-nowrap"
       >
         <section
           ref={landingSectionContainer}
@@ -222,8 +225,14 @@ export default function Home() {
         <section className="w-[60vw] h-full">
           <AboutMe />
         </section>
+        <section id="career-section" className="w-[100vw] h-full">
+          <Career />
+        </section>
         <section className="w-[100vw] h-full">
           <MoreAboutMe bottomMaqueeRef={bottomMarqueeRef} MAMSection={MAMSectionRef} />
+        </section>
+        <section id="play-section" className="w-[100vw] h-full border-r-[1px] border-r-white">
+          <SideQuests />
         </section>
         <section id="contact-section" className="w-[100vw] h-full">
           <Contact header={header} contactSection={contactSection} />

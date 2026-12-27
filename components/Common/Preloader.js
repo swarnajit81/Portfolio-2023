@@ -115,7 +115,7 @@ const Preloader = () => {
 
         <div className="flex flex-col items-center gap-4 md:gap-6">
           <span className="uppercase text-[0.7rem] md:text-[0.8rem] tracking-[0.3em] text-[#afafaf]">
-            Loading Experience
+            Warming up
           </span>
           <h1 className="text-[14vw] md:text-[9vw] leading-[1] uppercase text-center font-[500]">
             Crafting <span className="font-playfair italic">pixels</span>

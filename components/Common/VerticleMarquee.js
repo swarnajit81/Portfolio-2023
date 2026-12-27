@@ -2,12 +2,16 @@ import React, { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import useIsomorphicLayoutEffect from "@hooks/useIsomorphicLayoutEffect";
+import useInViewTween from "@hooks/useInViewTween";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const VerticleMarquee = ({ workSectionRef }) => {
   const marqueeLeft = useRef(null);
   const marqueeRight = useRef(null);
+  const wrapper = useRef(null);
+  const tweens = useRef([]);
+  useInViewTween(wrapper, tweens);
   useIsomorphicLayoutEffect(() => {
     const ctx = gsap.context(() => {
       gsap.set(marqueeRight.current, { y: "-1000" });
@@ -28,7 +32,7 @@ const VerticleMarquee = ({ workSectionRef }) => {
           ease: "linear",
         })
         .totalProgress(0.3);
-      // .totalProgress(0.3);
+      tweens.current = [tween, reverseTween];
     });
 
     return () => ctx.revert();
@@ -43,11 +47,11 @@ const VerticleMarquee = ({ workSectionRef }) => {
     return marqueeArr;
   };
 
-  const marqueeLeftArr = generateMarquee("swarnajit 2023portfolio");
-  const marqueeRightArr = generateMarquee("swarnajit 2023portfolio");
+  const marqueeLeftArr = generateMarquee(`swarnajit ${new Date().getFullYear()}portfolio`);
+  const marqueeRightArr = generateMarquee(`swarnajit ${new Date().getFullYear()}portfolio`);
 
   return (
-    <div className=" h-full border-x-[1px] border-x-[white] uppercase  font-montreal flex gap-[0.5px] px-[0.5rem] text-[1.4rem] w-max">
+    <div ref={wrapper} className=" h-full border-x-[1px] border-x-[white] uppercase  font-montreal flex gap-[0.5px] px-[0.5rem] text-[1.4rem] w-max">
       <div
         ref={marqueeLeft}
         className="flex flex-col gap-[15px] odd:text-royal-orange even:text-white"

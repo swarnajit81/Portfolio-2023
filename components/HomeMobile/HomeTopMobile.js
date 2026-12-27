@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-const words = ["INDEPENDENT", "FRONT-END", "WEB", "DEVELOPER"];
+const words = ["SENIOR", "FRONT-END", "ENGINEER"];
 
 const HomeTopMobile = () => {
   return (

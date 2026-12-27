@@ -3,35 +3,33 @@ import { useRouter } from "next/router";
 import React from "react";
 
 const Meta = ({
-  title = "Swarnajit | Creative Web Developer",
-  keywords = "Swarnajit, Space, swarnajit, sj immersive, swarnajit space, web development, interactive design, creative coding, immersive web experiences, UI/UX design, frontend development, animations, performance optimization, digital artistry, abstract art, problem-solving, web animations, user experience, creative solutions, portfolio showcase, web canvas, independent developer, web aesthetics, artistic web design, engaging websites",
+  title = "Swarnajit Bhowmick | Senior Front-end Engineer",
+  keywords = "Swarnajit Bhowmick, senior front-end engineer, React developer, Next.js developer, TypeScript, AI integration, web performance, GSAP, Three.js, creative coding, portfolio, India",
   imgContent = "/images/logo.png",
 }) => {
   const router = useRouter();
   const description =
-    "Passionate artist and web creator crafting immersive digital experiences with a focus on interaction, animations, and performance. With 4+ years of experience across various tech stacks, I bring refined, creative solutions to help enthusiasts and businesses push boundaries. Let’s collaborate to make something extraordinary.";
+    "Senior front-end engineer with 6+ years of experience in React, Next.js and TypeScript, building AI features, fast interfaces and playful web experiences. Artist, footballer and gym rat on the side.";
   return (
     <Head>
       <title>{title}</title>
-      <meta name="AUTHOR" content={"swarnajit.space"} />
-      <meta name="copyright" content={"swarnajit.space"} />
+      <meta name="AUTHOR" content={"swarnajit.com"} />
+      <meta name="copyright" content={"swarnajit.com"} />
 
       <meta
         name="description"
-        content={
-          "Passionate artist and web creator crafting immersive digital experiences with a focus on interaction, animations, and performance. With 4+ years of experience across various tech stacks, I bring refined, creative solutions to help enthusiasts and businesses push boundaries. Let’s collaborate to make something extraordinary."
-        }
+        content={description}
       />
       <meta name="keywords" content={keywords} />
 
       {/* <!-- for Facebook -->           */}
       <meta property="og:title" content={title} />
-      <meta property="og:type" content="article" />
-      <meta property="og:image" content={imgContent} />
+      <meta property="og:type" content="website" />
+      <meta property="og:image" content={"https://swarnajit.com" + imgContent} />
 
       <meta
         property="og:url"
-        content={"https://swarnajit.space" + router.asPath}
+        content={"https://swarnajit.com" + router.asPath}
       />
       <meta property="og:description" content={description} />
       <meta
@@ -43,10 +41,10 @@ const Meta = ({
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={imgContent} />
+      <meta name="twitter:image" content={"https://swarnajit.com" + imgContent} />
       <link
         rel="canonical"
-        href={"https://swarnajit.space" + router.asPath?.split("?")[0]}
+        href={"https://swarnajit.com" + router.asPath?.split("?")[0]}
       />
     </Head>
   );

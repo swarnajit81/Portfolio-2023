@@ -94,6 +94,9 @@ const WorkCard = ({ elm, index }) => {
             transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
             className="w-full h-auto"
             src={elm?.img}
+            alt={elm?.text}
+            loading="lazy"
+            decoding="async"
           />
         </div>
         <div className="uppercase">

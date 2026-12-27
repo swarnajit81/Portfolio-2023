@@ -20,8 +20,8 @@ const Contact = ({ contactSection, header }) => {
         style={{ lineHeight: "3.8vw", textCapi: "uppercase" }}
         className="text-[3.5vw] uppercase font-light text-[#fafafa] mt-[1rem] leading-0 "
       >
-        <p>want to discuss</p>
-        <p>a new project?</p>
+        <p>got an idea?</p>
+        <p>let&apos;s play.</p>
       </div>
       <a href="mailto:swarnajit.bhowmick.81@gmail.com">
         <div className="mt-[5rem] hover:bg-royal-orange hover:text-white transition-all duration-300  px-[4rem] py-[2rem] font-playfair italic text-[2vw] border-[2px] rounded-[2rem] w-max cursor-pointer border-royal-orange text-royal-orange relative">
