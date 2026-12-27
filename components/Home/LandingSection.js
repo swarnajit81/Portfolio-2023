@@ -1,5 +1,5 @@
 import useIsomorphicLayoutEffect from "@hooks/useIsomorphicLayoutEffect";
-import React, { useCallback, useContext, useRef } from "react";
+import React, { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap/dist/gsap";
 import dynamic from "next/dynamic";
 import { AppContext } from "@context/AppContext";
@@ -13,6 +13,17 @@ const LandingSection = () => {
   const secondPara = useRef(null);
   const thirdPara = useRef(null);
   const line1 = useRef(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  // This tree is only hidden on phones, not unmounted, so gate the WebGL here.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
   const { setShaderReady } = useContext(AppContext);
   const handleShaderReady = useCallback(() => setShaderReady(true), [
     setShaderReady,
@@ -66,13 +77,13 @@ const LandingSection = () => {
     <div className="w-full h-full flex justify-center items-center font-montreal relative">
       <div className="flex pointer-events-none mix-blend-difference flex-col text-[7vw] items-center uppercase leading-[6.5vw] font-[500] z-10">
         <div >
-          <p ref={line1}>Independent</p>
+          <p ref={line1}>Senior</p>
         </div>
         <div >
           <p ref={firstPara}>front-end</p>
         </div>
         <div >
-          <p ref={secondPara}>web developer</p>
+          <p ref={secondPara}>engineer</p>
         </div>
         <div ref={thirdPara} className="text-[1.2vw] leading-[1.5vw] relative">
           {" "}
@@ -83,7 +94,7 @@ const LandingSection = () => {
         </div>
       </div>
 
-      <ShaderImage onReady={handleShaderReady} />
+      {isDesktop && <ShaderImage onReady={handleShaderReady} />}
     </div>
   );
 };

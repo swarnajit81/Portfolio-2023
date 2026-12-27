@@ -1,3 +1,4 @@
+// Images: PNG originals stay in public/images; the site serves -960 (cards) and -1920 (full width) WebP.
 // Case study data. `full: true` → has narrative/gallery/metrics; false → stub routes to coming-soon state.
 export const works = [
   {
@@ -9,8 +10,8 @@ export const works = [
     stack: ["Next.js", "GSAP", "Framer Motion", "Three.js"],
     summary:
       "A brand-defining digital presence for a boundary-pushing model management agency — built around a single thesis: movement is identity.",
-    cover: "/images/rebellion.png",
-    hero: "/images/rebellion.png",
+    cover: "/images/rebellion-960.webp",
+    hero: "/images/rebellion-1920.webp",
     accent: "#D83503",
     link: "https://therebellionmgmt.com/",
     full: true,
@@ -27,9 +28,9 @@ export const works = [
       body: "A horizontally-scrolled narrative anchored by a WebGL shader hero, custom cursor, and editorial line-reveals. Talent portfolios open via FLIP transitions — each model's page inherits the site's rhythm while giving their work room to breathe. Casting workflow shortened: talent search moved from deep menu to always-visible scroll indicator.",
     },
     gallery: [
-      { src: "/images/rebellion.png", alt: "Home — kinetic headline" },
-      { src: "/images/angels.png", alt: "Works reel" },
-      { src: "/images/view.png", alt: "Case study view" },
+      { src: "/images/rebellion-1920.webp", alt: "Home — kinetic headline" },
+      { src: "/images/angels-1920.webp", alt: "Works reel" },
+      { src: "/images/view-1920.webp", alt: "Case study view" },
     ],
     metrics: [
       { value: "62%", label: "drop in bounce rate" },
@@ -37,14 +38,14 @@ export const works = [
       { value: "60fps", label: "locked on mid-tier laptops" },
     ],
   },
-  { slug: "wmodels", title: "WModels", client: "W Management", year: "2023", role: "Front-end", summary: "Modernizing a legacy agency presence.", cover: "/images/wmgmt.png", hero: "/images/wmgmt.png", link: "https://www.wmgmt.co.uk/", full: false },
-  { slug: "prodigy", title: "Prodigy", client: "Prodigy Management", year: "2023", role: "Front-end", summary: "Editorial portfolio for model management.", cover: "/images/prodigy.png", hero: "/images/prodigy.png", link: "https://www.prodigymanagement.com/", full: false },
-  { slug: "angels", title: "Angels", client: "Angels Project", year: "2023", role: "Front-end", summary: "Brand-forward talent showcase.", cover: "/images/angels.png", hero: "/images/angels.png", link: "https://www.angelsproject.com/", full: false },
-  { slug: "city-models", title: "City Models", client: "City Models", year: "2023", role: "Front-end", summary: "Roster-first agency site.", cover: "/images/citymodels.png", hero: "/images/citymodels.png", link: "https://www.city-models.com/", full: false },
-  { slug: "img-models", title: "IMG Models", client: "IMG", year: "2022", role: "Front-end", summary: "Global talent portfolio at scale.", cover: "/images/imgmodels.png", hero: "/images/imgmodels.png", link: "https://imgmodels.com/", full: false },
-  { slug: "lions", title: "Lions", client: "The Lions Management", year: "2022", role: "Front-end", summary: "Bold, confident talent showcase.", cover: "/images/lions.png", hero: "/images/lions.png", link: "https://www.thelionsmanagement.com/", full: false },
-  { slug: "nevs", title: "Nevs", client: "Nevs Models", year: "2022", role: "Front-end", summary: "Heritage agency redesign.", cover: "/images/nevsmodels.png", hero: "/images/nevsmodels.png", link: "https://www.nevsmodels.co.uk/", full: false },
-  { slug: "view-management", title: "View Management", client: "View Management", year: "2022", role: "Front-end", summary: "Editorial-driven model agency.", cover: "/images/view.png", hero: "/images/view.png", link: "https://www.viewmanagement.com/", full: false },
+  { slug: "wmodels", title: "WModels", client: "W Management", year: "2023", role: "Front-end", summary: "Modernizing a legacy agency presence.", cover: "/images/wmgmt-960.webp", hero: "/images/wmgmt-1920.webp", link: "https://www.wmgmt.co.uk/", full: false },
+  { slug: "prodigy", title: "Prodigy", client: "Prodigy Management", year: "2023", role: "Front-end", summary: "Editorial portfolio for model management.", cover: "/images/prodigy-960.webp", hero: "/images/prodigy-1920.webp", link: "https://www.prodigymanagement.com/", full: false },
+  { slug: "angels", title: "Angels", client: "Angels Project", year: "2023", role: "Front-end", summary: "Brand-forward talent showcase.", cover: "/images/angels-960.webp", hero: "/images/angels-1920.webp", link: "https://www.angelsproject.com/", full: false },
+  { slug: "city-models", title: "City Models", client: "City Models", year: "2023", role: "Front-end", summary: "Roster-first agency site.", cover: "/images/citymodels-960.webp", hero: "/images/citymodels-1920.webp", link: "https://www.city-models.com/", full: false },
+  { slug: "img-models", title: "IMG Models", client: "IMG", year: "2022", role: "Front-end", summary: "Global talent portfolio at scale.", cover: "/images/imgmodels-960.webp", hero: "/images/imgmodels-1920.webp", link: "https://imgmodels.com/", full: false },
+  { slug: "lions", title: "Lions", client: "The Lions Management", year: "2022", role: "Front-end", summary: "Bold, confident talent showcase.", cover: "/images/lions-960.webp", hero: "/images/lions-1920.webp", link: "https://www.thelionsmanagement.com/", full: false },
+  { slug: "nevs", title: "Nevs", client: "Nevs Models", year: "2022", role: "Front-end", summary: "Heritage agency redesign, nominated for Site of the Day on Awwwards.", cover: "/images/nevsmodels-960.webp", hero: "/images/nevsmodels-1920.webp", link: "https://www.nevsmodels.co.uk/", full: false },
+  { slug: "view-management", title: "View Management", client: "View Management", year: "2022", role: "Front-end", summary: "Editorial-driven model agency.", cover: "/images/view-960.webp", hero: "/images/view-1920.webp", link: "https://www.viewmanagement.com/", full: false },
 ];
 
 export const getWorkBySlug = (slug) => works.find((w) => w.slug === slug);

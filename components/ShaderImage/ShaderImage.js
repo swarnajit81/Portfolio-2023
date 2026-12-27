@@ -1,7 +1,11 @@
 import * as THREE from "three";
 import React, { useEffect, useRef, useState, Suspense } from "react";
 import { Canvas, extend, useFrame } from "@react-three/fiber";
-import { shaderMaterial, useTexture } from "@react-three/drei";
+import {
+  PerformanceMonitor,
+  shaderMaterial,
+  useTexture,
+} from "@react-three/drei";
 import glsl from "babel-plugin-glsl/macro";
 import { EffectComposer } from "@react-three/postprocessing";
 import { Fluid } from "@whatisjery/react-fluid-distortion";
@@ -84,11 +88,15 @@ const Wave = ({ onReady }) => {
   );
 };
 
+// Render scale per quality step. The last step also drops the fluid pass.
+const QUALITY = [1, 0.75, 0.6];
+
 const Scene = ({ onReady, frameloop }) => {
+  const [step, setStep] = useState(0);
   return (
     <Canvas
       camera={{ fov: 15, position: [0, 0, 5] }}
-      dpr={[1, 1.5]}
+      dpr={QUALITY[step]}
       frameloop={frameloop}
       gl={{
         antialias: false,
@@ -96,10 +104,16 @@ const Scene = ({ onReady, frameloop }) => {
         alpha: false,
       }}
     >
+      {/* Slow machine? Step quality down until it keeps up. */}
+      <PerformanceMonitor
+        bounds={() => [40, 1000]}
+        onDecline={() => setStep((s) => Math.min(s + 1, QUALITY.length - 1))}
+      />
       <Suspense fallback={null}>
         <Wave onReady={onReady} />
       </Suspense>
-      <EffectComposer>
+      {step < QUALITY.length - 1 && (
+      <EffectComposer multisampling={0}>
         <Fluid
           fluidColor="#D83503"
           showBackground={true}
@@ -109,6 +123,7 @@ const Scene = ({ onReady, frameloop }) => {
           curl={10}
         />
       </EffectComposer>
+      )}
     </Canvas>
   );
 };

@@ -5,6 +5,7 @@ import Menu from "./Menu";
 import {gsap} from 'gsap'
 import  ScrollToPlugin  from "gsap/dist/ScrollToPlugin";
 import { useRouter } from "next/router";
+import { getSectionScroll } from "@utils/index";
 
 gsap.registerPlugin(ScrollToPlugin)
 
@@ -20,7 +21,7 @@ const Navbar = () => {
   const handleNavClick = (sectionId) => {
     if (router.pathname === "/") {
       const el = document.getElementById(sectionId);
-      if (el) gsap.to(window, { scrollTo: el.offsetLeft + 500, duration: 1 });
+      if (el) gsap.to(window, { scrollTo: getSectionScroll(el), duration: 1 });
     } else {
       router.push(`/?section=${sectionId}`);
     }
@@ -76,6 +77,11 @@ const links = [
     text: "about",
     link: "about-section",
     scrambleId: "scramble-2",
+  },
+  {
+    text: "play",
+    link: "play-section",
+    scrambleId: "scramble-4",
   },
   {
     text: "contact",

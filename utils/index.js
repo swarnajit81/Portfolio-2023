@@ -27,40 +27,9 @@ export const imageArr = works.map((w) => ({
   slug: w.slug,
 }));
 
-const words = [
-  "zero",
-  "one",
-  "two",
-  "three",
-  "four",
-  "five",
-  "six",
-  "seven",
-  "eight",
-  "nine",
-  "ten",
-  "eleven",
-  "twelve",
-  "thirteen",
-  "fourteen",
-  "fifteen",
-  "sixteen",
-  "seventeen",
-  "eighteen",
-  "nineteen",
-  "twenty",
-  "twenty-one",
-  "twenty-two",
-  "twenty-three",
-  "twenty-four",
-  "twenty-five",
-  "twenty-six",
-  "twenty-seven",
-  "twenty-eight",
-  "twenty-nine",
-  "thirty",
-];
-
-export const getMyAge = () => {
-  return words[Number(new Date().getFullYear()) - 1998];
+// Desktop home scrolls sideways: vertical scroll distance is the full track
+// width, but the track only travels (width - viewport), so scale the offset.
+export const getSectionScroll = (el) => {
+  const track = el.parentElement.offsetWidth;
+  return (el.offsetLeft * track) / (track - window.innerWidth);
 };

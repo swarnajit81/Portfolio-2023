@@ -32,77 +32,96 @@ const Cursor = () => {
     return () => window.removeEventListener("mousemove", onMove);
   }, [x, y]);
 
-  // Canvas ember trail — paint-and-fade technique
+  // Canvas ember trail: paint and fade. Runs only while there is a trail to
+  // draw, then sleeps until the mouse moves again.
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !window.matchMedia("(min-width: 1024px) and (hover: hover)").matches) return;
     const ctx = canvas.getContext("2d");
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      canvas.style.width = window.innerWidth + "px";
-      canvas.style.height = window.innerHeight + "px";
-      ctx.scale(dpr, dpr);
+      // Soft glow: full retina resolution costs 4x and looks the same.
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     };
     resize();
     window.addEventListener("resize", resize);
 
-    let frame;
-    let lastDrawX = -100;
-    let lastDrawY = -100;
+    // Pre-rendered glow, so no gradient is built per dot.
+    const R = 32;
+    const glow = document.createElement("canvas");
+    glow.width = glow.height = R * 2;
+    const g = glow.getContext("2d");
+    const grad = g.createRadialGradient(R, R, 0, R, R, R);
+    grad.addColorStop(0, "rgba(216,53,3,1)");
+    grad.addColorStop(0.4, "rgba(216,53,3,0.3)");
+    grad.addColorStop(1, "rgba(216,53,3,0)");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, R * 2, R * 2);
+
+    let frame = 0;
+    let idleFrames = 0;
+    let lastX = null;
+    let lastY = null;
 
     const draw = () => {
-      // Fade existing pixels — creates the trail tail
       ctx.globalCompositeOperation = "destination-out";
+      ctx.globalAlpha = 1;
       ctx.fillStyle = "rgba(0,0,0,0.12)";
-      ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Draw new ember dot at mouse position
-      ctx.globalCompositeOperation = "lighter";
       const m = mouseRef.current;
-      const speed = Math.min(Math.hypot(m.vx, m.vy), 60);
-      const size = 2 + speed * 0.08;
-      const alpha = 0.35 + Math.min(speed / 40, 0.45);
-
-      // Interpolate between last and current for smooth trail at fast speeds
-      const steps = Math.max(1, Math.floor(Math.hypot(m.x - lastDrawX, m.y - lastDrawY) / 4));
-      for (let i = 1; i <= steps; i++) {
-        const t = i / steps;
-        const px = lastDrawX + (m.x - lastDrawX) * t;
-        const py = lastDrawY + (m.y - lastDrawY) * t;
-
-        // Outer soft glow
-        const grad = ctx.createRadialGradient(px, py, 0, px, py, size * 4);
-        grad.addColorStop(0, `rgba(216,53,3,${alpha})`);
-        grad.addColorStop(0.4, `rgba(216,53,3,${alpha * 0.3})`);
-        grad.addColorStop(1, "rgba(216,53,3,0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(px, py, size * 4, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Hot core
-        ctx.fillStyle = `rgba(255,180,120,${alpha * 0.9})`;
-        ctx.beginPath();
-        ctx.arc(px, py, size * 0.6, 0, Math.PI * 2);
-        ctx.fill();
+      const dist = Math.hypot(m.x - lastX, m.y - lastY);
+      if (dist > 0.5) {
+        idleFrames = 0;
+        ctx.globalCompositeOperation = "lighter";
+        const speed = Math.min(Math.hypot(m.vx, m.vy), 60);
+        const size = 2 + speed * 0.08;
+        const alpha = 0.35 + Math.min(speed / 40, 0.45);
+        const steps = Math.min(40, Math.max(1, Math.floor(dist / 6)));
+        for (let i = 1; i <= steps; i++) {
+          const t = i / steps;
+          const px = lastX + (m.x - lastX) * t;
+          const py = lastY + (m.y - lastY) * t;
+          const r = size * 4;
+          ctx.globalAlpha = alpha;
+          ctx.drawImage(glow, px - r, py - r, r * 2, r * 2);
+          ctx.globalAlpha = alpha * 0.9;
+          ctx.fillStyle = "rgb(255,180,120)";
+          ctx.beginPath();
+          ctx.arc(px, py, size * 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        lastX = m.x;
+        lastY = m.y;
+      } else {
+        idleFrames += 1;
       }
 
-      lastDrawX = m.x;
-      lastDrawY = m.y;
-
-      // Decay velocity so still mouse stops drawing
-      m.vx *= 0.85;
-      m.vy *= 0.85;
-
+      if (idleFrames > 45) {
+        // Fading never quite reaches zero; wipe the residue and sleep.
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        frame = 0;
+        return;
+      }
       frame = requestAnimationFrame(draw);
     };
-    draw();
+
+    const wake = (e) => {
+      if (lastX === null) {
+        lastX = e.clientX;
+        lastY = e.clientY;
+      }
+      if (!frame) {
+        idleFrames = 0;
+        frame = requestAnimationFrame(draw);
+      }
+    };
+    window.addEventListener("mousemove", wake);
 
     return () => {
       cancelAnimationFrame(frame);
+      window.removeEventListener("mousemove", wake);
       window.removeEventListener("resize", resize);
     };
   }, []);
@@ -115,7 +134,6 @@ const Cursor = () => {
       <canvas
         ref={canvasRef}
         className="fixed inset-0 pointer-events-none z-[9997] hidden lg:block"
-        style={{ mixBlendMode: "screen" }}
       />
 
       {/* Outer ring — spring-lagged */}
@@ -133,7 +151,7 @@ const Cursor = () => {
           backgroundColor: isHovered ? "rgba(216,53,3,0.12)" : "rgba(216,53,3,0)",
         }}
         transition={{ type: "tween", duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed left-0 top-0 border-[1.5px] rounded-full pointer-events-none z-[9998] hidden lg:flex items-center justify-center backdrop-blur-[2px]"
+        className="fixed left-0 top-0 border-[1.5px] rounded-full pointer-events-none z-[9998] hidden lg:flex items-center justify-center"
       >
         <motion.p
           animate={{ opacity: isHovered ? 1 : 0, scale: isHovered ? 1 : 0.6 }}

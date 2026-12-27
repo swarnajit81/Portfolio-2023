@@ -32,6 +32,9 @@ const ImageLink = ({ index, elm }) => {
           // transition={{ duration: 1.25, ease: [0.43, 0.13, 0.23, 0.96] }}
           className={`w-full h-full ${index}`}
           src={elm?.img}
+          alt={elm?.text}
+          loading="lazy"
+          decoding="async"
         />
       </div>
       <p style={{ writingMode: "vertical-lr" }}>{elm.text}</p>

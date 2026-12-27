@@ -15,8 +15,8 @@ const ContactMe = () => {
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className="text-center text-[8vw] uppercase"
       >
-        Want to discuss a<br />{" "}
-        <span className="italic font-bold font-playfair">new Project ?</span>
+        Got an idea?<br />{" "}
+        <span className="italic font-bold font-playfair">Let&apos;s play.</span>
       </motion.h3>
       <motion.a
         href="mailto:swarnajit.bhowmick.81@gmail.com"
